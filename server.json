@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sagox/honeyenv",
+  "title": "honeyenv",
+  "description": "Zero-dependency Rust CLI, browser WASM Attack Simulator, PreToolUse hook & 5-tool MCP server for HMAC canary credentials, Unicode smuggling, and wfx CI exfil detection.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/sagox/honeyenv",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "honeyenv",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[package]
+name = "honeyenv-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency Rust core for honeyenv canary tokens, prompt-injection & wfx CI scanning, and tamper-evident alert ledgers"
+
+[lib]
+name = "honeyenv_core"
+path = "src/lib.rs"

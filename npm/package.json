@@ -1,0 +1,30 @@
+{
+  "name": "honeyenv",
+  "version": "0.1.0",
+  "description": "Plant realistic fake AWS, Anthropic, OpenAI & GitHub canary keys in .env, .mcp.json & CI workflows that catch prompt-injected AI coding agents & wfx bots red-handed.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sagox/honeyenv.git"
+  },
+  "homepage": "https://sagox.github.io/honeyenv/",
+  "bin": {
+    "honeyenv": "bin/honeyenv.js"
+  },
+  "files": [
+    "bin/honeyenv.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "security",
+    "honeypot",
+    "canary-tokens",
+    "prompt-injection",
+    "claude-code",
+    "mcp",
+    "github-actions",
+    "wfx"
+  ]
+}

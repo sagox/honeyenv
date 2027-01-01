@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "honeyenv": {
+      "command": "npx",
+      "args": ["-y", "honeyenv", "mcp"]
+    }
+  }
+}

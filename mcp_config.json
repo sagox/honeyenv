@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "honeyenv": {
+      "command": "honeyenv",
+      "args": ["mcp"]
+    }
+  }
+}

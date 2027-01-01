@@ -1,0 +1,13 @@
+[package]
+name = "honeyenv-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Strict-CSP WASM core for honeyenv interactive Attack Simulator & threat scanner"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+honeyenv-core = { path = "../honeyenv-core" }

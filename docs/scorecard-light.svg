@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="224" viewBox="0 0 820 224" role="img" aria-label="honeyenv Security &amp; Canary Scorecard">
+<rect width="820" height="224" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="28" y="22" width="764" height="96" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="48" y="54" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#1f2328">honeyenv Tripwire &amp; Supply-Chain Scorecard</text>
+<text x="48" y="80" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#656d76">Files: 15  ·  Armed Canaries: 0  ·  Crit: 0  High: 0  Med: 0</text>
+<rect x="48" y="92" width="212" height="16" rx="4" fill="#132e1e"/>
+<text x="154" y="104" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" fill="#56d364">CLEAN &amp; ARMED</text>
+<circle cx="742" cy="70" r="34" fill="#ffffff" stroke="#3fb950" stroke-width="4"/>
+<text x="742" y="75" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="700" fill="#3fb950">100</text>
+<rect x="28" y="138" width="764" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="48" y="172" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#56d364">✓ 0 prompt injections, 0 Unicode tag smuggling, 0 wfx CI secret exfils · 0 decoy keys armed</text>
+</svg>

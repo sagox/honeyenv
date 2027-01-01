@@ -1,0 +1,14 @@
+[workspace]
+members = [
+    "crates/honeyenv-core",
+    "crates/honeyenv-cli",
+    "crates/honeyenv-wasm",
+]
+resolver = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

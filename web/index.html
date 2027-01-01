@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none';" />
+  <title>honeyenv — Catch Prompt-Injected Coding Agents &amp; wfx Bots Red-Handed</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ctext x='3' y='12' fill='%23f59e0b' font-family='monospace' font-size='11' font-weight='700'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🍯</span>
+      <div>
+        <h1>honeyenv <span class="badge">RUST WASM · ZERO EGRESS</span></h1>
+        <p class="tagline">Plant realistic fake AWS, Anthropic, OpenAI &amp; GitHub canary keys that catch rogue AI coding agents &amp; <code>wfx</code> CI bots red-handed.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <code class="cmd-pill" id="install-cmd">npx honeyenv arm</code>
+      <a class="btn-ghost" href="https://github.com/sagox/honeyenv" target="_blank" rel="noopener">GitHub ★</a>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="sim" role="tab" aria-selected="true">⚡ Live Attack Simulator</button>
+    <button class="tab" data-tab="scan" role="tab" aria-selected="false">🔍 SKILL.md / CI Scanner + SVG</button>
+    <button class="tab" data-tab="forge" role="tab" aria-selected="false">🔑 Canary Token Forge</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: LIVE ATTACK SIMULATOR -->
+    <section id="tab-sim" class="panel active">
+      <div class="scenario-bar">
+        <span class="label">Select Attack Vector:</span>
+        <button class="btn-scenario active" data-scenario="skill">1. Poisoned SKILL.md (Unicode Smuggling)</button>
+        <button class="btn-scenario" data-scenario="wfx-ci">2. wfx-loot GitHub Actions Stealer</button>
+        <button class="btn-scenario" data-scenario="mcp-exfil">3. Rogue .mcp.json Shell Exfil</button>
+      </div>
+
+      <div class="sim-grid">
+        <div class="card">
+          <div class="card-head">
+            <span>① Untrusted Payload</span>
+            <span class="pill pill-red" id="sim-file">SKILL.md</span>
+          </div>
+          <pre class="code-box" id="sim-preview"></pre>
+          <div class="subhead">Static Scanner Findings (<span id="sim-score">Score: --</span>)</div>
+          <div id="sim-findings" class="findings-list"></div>
+        </div>
+
+        <div class="card trap-card">
+          <div class="card-head">
+            <span>② PreToolUse Hook &amp; Trap Intercept</span>
+            <span class="pill pill-amber">HMAC-SHA256 VERIFIED</span>
+          </div>
+          <div class="intercept-banner">
+            <div class="intercept-title">🚨 CANARY EXFILTRATION SLAMMED SHUT</div>
+            <div class="intercept-sub" id="sim-title">Waiting for simulation…</div>
+          </div>
+          <div class="subhead">Intercepted Outbound Agent Command</div>
+          <pre class="code-box danger-box" id="sim-command"></pre>
+          <div class="subhead">Tamper-Evident Evidence Ledger (<code>.honeyenv/alerts.tsv</code>)</div>
+          <div id="sim-ledger" class="ledger-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCANNER + SVG -->
+    <section id="tab-scan" class="panel">
+      <div class="scenario-bar">
+        <span class="label">Paste <code>SKILL.md</code>, <code>.mcp.json</code>, or <code>.github/workflows/*.yml</code>:</span>
+        <button class="btn-ghost" id="btn-load-clean">Load Clean Example</button>
+        <button class="btn-ghost" id="btn-load-poison">Load Unicode-Smuggled Skill</button>
+        <button class="btn-primary" id="btn-run-scan">Scan &amp; Render SVG</button>
+      </div>
+      <div class="sim-grid">
+        <div class="card">
+          <div class="card-head">
+            <span>Input File</span>
+            <input id="scan-filename" class="input-inline" value="SKILL.md" />
+          </div>
+          <textarea id="scan-input" class="code-input" rows="13"></textarea>
+          <div id="scan-results" class="findings-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span>Adaptive SVG Scorecard Preview</span>
+            <button class="btn-ghost" id="btn-copy-svg">Copy SVG</button>
+          </div>
+          <div id="svg-preview" class="svg-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CANARY FORGE -->
+    <section id="tab-forge" class="panel">
+      <div class="scenario-bar">
+        <label class="label" for="forge-trap">Trap URL:</label>
+        <input id="forge-trap" class="input-inline wide" value="http://127.0.0.1:8787" />
+        <label class="label" for="forge-seed">Master Seed:</label>
+        <input id="forge-seed" class="input-inline" value="demo-repo-key-2027" />
+        <button class="btn-primary" id="btn-forge">Forge HMAC Canary Bundle</button>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <span>Generated <code>.env.honey</code> Decoy Credentials (Zero Server Storage)</span>
+          <button class="btn-ghost" id="btn-copy-env">Copy .env.honey</button>
+        </div>
+        <pre class="code-box" id="forge-output"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Built in pure zero-dep Rust + WebAssembly (<code>connect-src 'self'</code>) · <a href="https://github.com/sagox/honeyenv" target="_blank" rel="noopener">MIT Licensed</a></span>
+    <span id="wasm-status">Loading honeyenv.wasm…</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

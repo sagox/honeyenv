@@ -1,0 +1,13 @@
+[package]
+name = "honeyenv"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Plant realistic fake AWS, Anthropic, OpenAI & GitHub canary keys in .env, .mcp.json & CI workflows that catch prompt-injected AI coding agents & wfx bots red-handed"
+
+[[bin]]
+name = "honeyenv"
+path = "src/main.rs"
+
+[dependencies]
+honeyenv-core = { path = "../honeyenv-core" }

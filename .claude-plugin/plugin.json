@@ -1,0 +1,10 @@
+{
+  "name": "honeyenv",
+  "version": "0.1.0",
+  "description": "Active canary credentials, PreToolUse trap hook, Unicode smuggling & wfx CI scanner for AI coding agents.",
+  "author": { "name": "sagox" },
+  "repository": "https://github.com/sagox/honeyenv",
+  "license": "MIT",
+  "skills": ["./skills/honeyenv"],
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "honeyenv",
+  "version": "0.1.0",
+  "description": "Plant realistic fake AWS, Anthropic, OpenAI & GitHub canary keys in .env, .mcp.json & CI workflows that catch prompt-injected AI coding agents & wfx bots red-handed.",
+  "contextFileName": "SKILL.md",
+  "mcpServers": {
+    "honeyenv": {
+      "command": "honeyenv",
+      "args": ["mcp"]
+    }
+  }
+}

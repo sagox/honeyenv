@@ -1,0 +1,30 @@
+name: "honeyenv Security & wfx CI Guard"
+description: "Scan SKILL.md, .mcp.json & GitHub Actions for Unicode smuggling, prompt injections, and wfx CI secret stealers."
+inputs:
+  path:
+    description: "Repository path to scan"
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity to fail CI (critical, high, medium, low)"
+    required: false
+    default: "high"
+  svg-out:
+    description: "Optional path to write SVG scorecard"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Install honeyenv
+      shell: bash
+      run: |
+        curl -fsSL https://raw.githubusercontent.com/sagox/honeyenv/main/install.sh | sh
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+    - name: Run honeyenv scan
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.svg-out }}" ]; then
+          honeyenv scan "${{ inputs.path }}" --format svg > "${{ inputs.svg-out }}"
+        fi
+        honeyenv scan "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}"
